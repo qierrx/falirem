@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# 🔮 AuraFal - %100 Yapay Zeka Kahve Falı
 
-## Getting Started
+AuraFal, kahve fincanınızın fotoğraflarını yükleyerek yapay zeka destekli kahve falcısı **Ahmet Abi**'den ses getiren, derinlemesine analizler almanızı ve falınızla ilgili her konuda soru sormanızı sağlayan premium bir web uygulamasıdır.
 
-First, run the development server:
+Uygulama, Vercel üzerinde hızlı ve güvenli serverless entegrasyonu sağlamak amacıyla **Next.js (App Router)** ve Google'ın en yeni **Gemini 2.5 Flash** (via `@google/genai` SDK) modeli ile güçlendirilmiştir. Arayüzü, göze hitap eden derin mistik renkler, animasyonlu yıldızlı gökyüzü arkaplanı ve gelişmiş "glassmorphism" paneller ile tamamen **Vanilla CSS** kullanılarak tasarlanmıştır.
 
+## ✨ Özellikler
+* 📸 **Gelişmiş Fotoğraf Yükleme**: Fincanın içi, tabağı, genel görünüm vb. detaylar için sınırları zorlayarak **en fazla 5 adet** fotoğraf yükleme desteği.
+* 🧠 **Zeki & Mistik Yorumcu (Ahmet Abi)**: Falcılık literatürüne (kuş, yol, balık vb. telve sembolleri) hakim, erkek falcı üslubunda ve kişiselleştirilmiş bir Turkish kahve falı personası.
+* 💬 **Soru-Cevap & Sohbet (Chat)**: Fal yorumlandıktan sonra kullanıcının fincanın sırları etrafında istediği soruyu sorup anında mistik cevaplar alabileceği, geçmişi hatırlayan kesintisiz sohbet arayüzü.
+* 📱 **%100 Mobil Uyumlu**: Masaüstü ekranlarından en dar mobil ekranlara kadar akıcı kayma, buton titremesi, geçiş animasyonları ve şık kart tasarımları ile kusursuz UX.
+* ⚡ **Ultra Optimize**: Herhangi bir CSS kütüphanesi (Tailwind vb.) kullanılmadan, en saf ve hızlı Vanilla CSS ile sayfa performansı maksimize edilmiştir.
+
+---
+
+## 🛠️ Yerel Çalıştırma & Kurulum
+
+Uygulamayı yerel bilgisayarınızda çalıştırmak için aşağıdaki adımları izleyin:
+
+### 1. Bağımlılıkları Yükleyin
+Proje klasöründe terminali açarak npm paketlerini kurun:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. API Anahtarını Tanımlayın
+Projenin ana dizininde ( `package.json` ile aynı klasörde ) **`.env.local`** adında bir dosya oluşturun. Dosya adı nokta ile başlamalıdır (`env.local` değil):
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Örnek için `.env.example` dosyasını kopyalayabilirsiniz. Anahtar yoksa [Google AI Studio](https://aistudio.google.com/) üzerinden ücretsiz alınır.
 
-## Learn More
+**Önemli:** `.env.local` ekledikten veya değiştirdikten sonra `npm run dev` sürecini durdurup yeniden başlatın; Next.js ortam değişkenlerini yalnızca başlangıçta okur.
 
-To learn more about Next.js, take a look at the following resources:
+### 3. Geliştirici Sunucusunu Başlatın
+Uygulamayı yerel olarak başlatmak için:
+```bash
+npm run dev
+```
+Ardından tarayıcınızda [http://localhost:3000](http://localhost:3000) adresine giderek uygulamayı test edebilirsiniz.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Sorun giderme: "GEMINI_API_KEY bulunamadı"
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Dosya yolu: `.env.local` mutlaka `irem_fal/package.json` ile aynı klasörde olmalı.
+2. Değişken adı: `GEMINI_API_KEY` (boşluk veya tırnak kullanmayın).
+3. Sunucuyu yeniden başlatın: `Ctrl+C` → `npm run dev`.
+4. Üst klasörde fazladan `package-lock.json` varsa Next.js yanlış kök dizin seçebilir; bu proje `next.config.mjs` içinde `turbopack.root` ile düzeltilmiştir. Gerekirse kullanıcı klasörünüzdeki boş `package-lock.json` dosyasını silebilirsiniz.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🚀 Vercel Üzerinde Yayınlama (Deploy)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Bu proje Vercel altyapısına 100% uyumludur. Yayına almak için:
+
+1. Projenizi bir GitHub/GitLab deposuna yükleyin.
+2. [Vercel Dashboard](https://vercel.com/dashboard)'a gidin ve **Add New Project** seçeneğini tıklayın.
+3. GitHub deponuzu bağlayın.
+4. **Environment Variables (Ortam Değişkenleri)** sekmesine gelin:
+   * **Key**: `GEMINI_API_KEY`
+   * **Value**: *Google AI Studio'dan aldığınız API Anahtarı*
+5. **Deploy** butonuna basın. Uygulamanız birkaç saniye içinde dünya çapında erişilebilir hale gelecektir!
